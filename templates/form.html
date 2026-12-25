@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>{{ "編輯投稿" if m else "新增投稿" }}</h2>
+<form method="post">
+  <label>類別
+    <select name="category">
+      {% for c in categories %}<option {% if m and m.category == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>標題<input name="title" required value="{{ m.title if m else '' }}"></label>
+  <label>文章內容<textarea name="content" rows="10" required>{{ m.content if m else '' }}</textarea></label>
+  <button>儲存</button> <a href="/author">取消</a>
+</form>
+{% endblock %}

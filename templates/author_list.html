@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>我的投稿</h2>
+<p><a href="/author/new">新增投稿</a></p>
+<table>
+  <tr><th>類別</th><th>標題</th><th>審查狀態</th><th>操作</th></tr>
+  {% for m in rows %}
+  <tr>
+    <td>{{ m.category }}</td><td>{{ m.title }}</td><td>{{ m.status }}</td>
+    <td>{% if m.status == "編輯中" %}
+      <a href="/author/{{ m.id }}/edit">編輯</a>
+      <form class="inline" method="post" action="/author/{{ m.id }}/submit"><button>送出投稿</button></form>
+      <form class="inline" method="post" action="/author/{{ m.id }}/delete" onsubmit="return confirm('確定要刪除嗎？')"><button>刪除</button></form>
+    {% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="4">還沒有稿件，點「新增投稿」開始。</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

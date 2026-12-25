@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block body %}
+<h2>選擇身分登入</h2>
+<form method="post" action="/login">
+  {% for u in users %}<p><button name="user_id" value="{{ u.id }}">{{ u.name }}</button></p>{% endfor %}
+</form>
+{% endblock %}
